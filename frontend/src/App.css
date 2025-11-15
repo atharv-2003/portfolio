@@ -1,0 +1,102 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+.animated-bg {
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.20), transparent 60%),
+              radial-gradient(900px 500px at 90% 20%, rgba(34,211,238,0.18), transparent 60%),
+              radial-gradient(700px 600px at 50% 100%, rgba(34,197,94,0.12), transparent 60%),
+              linear-gradient(180deg, #0b0b10 0%, #0a0b12 35%, #070812 100%);
+  animation: floatBg 20s ease-in-out infinite;
+  background-size: 140% 140%;
+}
+@keyframes floatBg {
+  0% { background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+  50% { background-position: 30% 20%, 80% 10%, 60% 80%, 0 0; }
+  100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
+}
+/* Glass card */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+/* Hover glow */
+.hover-glow {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.hover-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(124,58,237,0.20), 0 6px 14px rgba(0,0,0,0.35);
+  border-color: rgba(124,58,237,0.35);
+}
+/* Gradient text */
+.grad-text {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Skill bars animation */
+.skill-bar { width: 0; transition: width 1.2s ease; }
+/* Section anchor offset */
+.section { scroll-margin-top: 96px; }
+/* Floating accent orbs */
+.orb {
+  position: absolute; filter: blur(60px); opacity: .25; pointer-events: none;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translateY(0px) translateX(0px) scale(1); }
+  to { transform: translateY(-30px) translateX(20px) scale(1.05); }
+}
+/* Simple tooltip */
+.tooltip-nav::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(15, 15, 25, .95);
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.tooltip-nav:hover::after { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+.tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(15, 15, 25, .95);
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.tooltip:hover::after { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+/* Hide focus outline only when also showing a custom ring via Tailwind */
+.focus-none:focus { outline: none; }
